@@ -77,6 +77,15 @@ This setting for example enables the debugger (Elm 0.18+)
 (ElmKeys.elmOptions in ElmKeys.elmMake in Assets) ++= Seq("--debug")
 ```
 
+## Setting the Elm project directory
+
+The Elm compiler reads `elm.json` from the current working directory.
+If your `elm.json` is not in the SBT project's base directory, set `ElmKeys.elmProjectDirectory`:
+
+```scala
+ElmKeys.elmProjectDirectory := baseDirectory.value / "elm"
+```
+
 ## Hacking on the plugin
 
 Run `scripted` to run the plugin test suite (which is barely existent at this point...)
